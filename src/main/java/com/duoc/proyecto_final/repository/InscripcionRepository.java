@@ -2,8 +2,8 @@ package com.duoc.proyecto_final.repository;
 
 import com.duoc.proyecto_final.dao.InscripcionDao;
 import com.duoc.proyecto_final.exception.ReglaNegocioException;
-import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.model.Cliente;
+import com.duoc.proyecto_final.model.Inscripcion;
 
 import java.util.List;
 

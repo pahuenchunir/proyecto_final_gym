@@ -11,6 +11,7 @@ import com.duoc.proyecto_final.repository.ClienteRepository;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -20,6 +21,8 @@ import java.io.IOException;
 public class Main extends Application {
 
     private static BorderPane contenedor;
+    private static Parent vistaFormularioInscripcion;
+    private static FormularioInscripcionController formularioInscripcionController;
     private static InscripcionRepository inscripcionRepository;
     private static ClienteRepository clienteRepository;
 
@@ -56,8 +59,24 @@ public class Main extends Application {
 
     private static FormularioInscripcionController cargarFormularioInscripcion() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_inscripcion.fxml"));
-        contenedor.setCenter(loader.load());
-        return loader.getController();
+        vistaFormularioInscripcion = loader.load();
+        formularioInscripcionController = loader.getController();
+        contenedor.setCenter(vistaFormularioInscripcion);
+        return formularioInscripcionController;
+    }
+
+    public static void mostrarNuevoClienteDesdeInscripcion() throws IOException {
+        FormularioClienteController controller = cargarFormularioCliente();
+        controller.setDesdeInscripcion();
+    }
+
+    public static void volverAFormularioInscripcion() {
+        contenedor.setCenter(vistaFormularioInscripcion);
+    }
+
+    public static void volverAFormularioInscripcion(Cliente cliente) {
+        formularioInscripcionController.seleccionarClienteNuevo(cliente);
+        contenedor.setCenter(vistaFormularioInscripcion);
     }
 
     public static void mostrarClientes() throws IOException {

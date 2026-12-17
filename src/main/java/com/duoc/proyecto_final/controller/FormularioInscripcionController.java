@@ -5,12 +5,12 @@ import com.duoc.proyecto_final.exception.DataAccessException;
 import com.duoc.proyecto_final.exception.ReglaNegocioException;
 import com.duoc.proyecto_final.exception.ValidacionException;
 import com.duoc.proyecto_final.model.ClaseGrupal;
+import com.duoc.proyecto_final.model.Cliente;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.model.Musculacion;
 import com.duoc.proyecto_final.model.Personalizado;
-import com.duoc.proyecto_final.model.Cliente;
-import com.duoc.proyecto_final.repository.InscripcionRepository;
 import com.duoc.proyecto_final.repository.ClienteRepository;
+import com.duoc.proyecto_final.repository.InscripcionRepository;
 import com.duoc.proyecto_final.validacion.Validador;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -30,13 +30,7 @@ public class FormularioInscripcionController {
     @FXML
     private ComboBox<Cliente> cmbCliente;
     @FXML
-    private TextField txtRut;
-    @FXML
-    private TextField txtTelefono;
-    @FXML
-    private TextField txtNombreCliente;
-    @FXML
-    private Button btnRegistrarCliente;
+    private Button btnNuevoCliente;
     @FXML
     private ComboBox<String> cmbTipo;
     @FXML
@@ -109,26 +103,19 @@ public class FormularioInscripcionController {
         }
     }
 
+    public void seleccionarClienteNuevo(Cliente cliente) {
+        cmbCliente.getItems().add(cliente);
+        cmbCliente.setValue(cliente);
+        cmbCliente.setPromptText("Selecciona un cliente");
+        limpiarError();
+    }
+
     @FXML
-    private void registrarCliente() {
+    private void nuevoCliente() {
         try {
-            String rut = Validador.validarFormato(txtRut.getText(), Validador.FORMATO_RUT, "RUT", "12345678-9").toUpperCase();
-            String nombre = Validador.validarLargo(txtNombreCliente.getText(), "Nombre completo", Validador.LARGO_MAXIMO_NOMBRE);
-            String telefono = Validador.validarFormato(txtTelefono.getText(), Validador.FORMATO_TELEFONO, "Teléfono", "912345678");
-            Cliente cliente = clienteRepository.registrar(new Cliente(rut, nombre, telefono));
-            cmbCliente.getItems().add(cliente);
-            cmbCliente.setValue(cliente);
-            txtRut.clear();
-            txtNombreCliente.clear();
-            txtTelefono.clear();
-            limpiarError();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Cliente registrado", "El cliente " + cliente.getNombre() + " quedó registrado y seleccionado.");
-        } catch (ValidacionException e) {
-            mostrarError(e.getMessage());
-        } catch (ReglaNegocioException e) {
-            mostrarError(e.getMessage());
-        } catch (DataAccessException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            Main.mostrarNuevoClienteDesdeInscripcion();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario de cliente.");
         }
     }
 
@@ -149,7 +136,7 @@ public class FormularioInscripcionController {
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         } catch (IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la vista principal.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la lista de inscripciones.");
         }
     }
 
@@ -158,14 +145,14 @@ public class FormularioInscripcionController {
         try {
             Main.mostrarInscripciones();
         } catch (IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la vista principal.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la lista de inscripciones.");
         }
     }
 
     private Inscripcion crearInscripcion() throws ValidacionException {
         Cliente cliente = cmbCliente.getValue();
         if (cliente == null) {
-            throw new ValidacionException("Selecciona un cliente registrado o registra uno nuevo.");
+            throw new ValidacionException("Selecciona un cliente o regístralo con el botón Nuevo cliente.");
         }
         String tipo = Validador.validarOpcion(cmbTipo.getValue(), TIPOS, "Tipo");
         int meses = Validador.validarRango(txtMeses.getText(), "Meses contratados", Inscripcion.MESES_MINIMO, Inscripcion.MESES_MAXIMO);
@@ -223,6 +210,9 @@ public class FormularioInscripcionController {
     private void cargarClientes() {
         try {
             cmbCliente.getItems().setAll(clienteRepository.listar());
+            if (cmbCliente.getItems().isEmpty()) {
+                cmbCliente.setPromptText("No hay clientes registrados: usa Nuevo cliente");
+            }
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }

@@ -34,6 +34,7 @@ public class FormularioClienteController {
 
     private final ClienteRepository clienteRepository = Main.getClienteRepository();
     private Cliente clienteEditado;
+    private boolean desdeInscripcion;
 
     public void setCliente(Cliente cliente) {
         clienteEditado = cliente;
@@ -44,18 +45,27 @@ public class FormularioClienteController {
         txtTelefono.setText(cliente.getTelefono());
     }
 
+    public void setDesdeInscripcion() {
+        desdeInscripcion = true;
+        lblTitulo.setText("Nuevo cliente para la inscripción");
+    }
+
     @FXML
     private void guardar() {
         try {
             String rut = Validador.validarFormato(txtRut.getText(), Validador.FORMATO_RUT, "RUT", "12345678-9").toUpperCase();
             String nombre = Validador.validarLargo(txtNombre.getText(), "Nombre completo", Validador.LARGO_MAXIMO_NOMBRE);
             String telefono = Validador.validarFormato(txtTelefono.getText(), Validador.FORMATO_TELEFONO, "Teléfono", "912345678");
-            if (clienteEditado == null) {
-                clienteRepository.registrar(new Cliente(rut, nombre, telefono));
-            } else {
+            if (clienteEditado != null) {
                 clienteRepository.actualizar(new Cliente(clienteEditado.getIdCliente(), rut, nombre, telefono));
+                volver();
+            } else if (desdeInscripcion) {
+                Cliente nuevo = clienteRepository.registrar(new Cliente(rut, nombre, telefono));
+                Main.volverAFormularioInscripcion(nuevo);
+            } else {
+                clienteRepository.registrar(new Cliente(rut, nombre, telefono));
+                volver();
             }
-            volver();
         } catch (ValidacionException e) {
             lblError.setText(e.getMessage());
         } catch (ReglaNegocioException e) {
@@ -67,7 +77,11 @@ public class FormularioClienteController {
 
     @FXML
     private void cancelar() {
-        volver();
+        if (desdeInscripcion) {
+            Main.volverAFormularioInscripcion();
+        } else {
+            volver();
+        }
     }
 
     private void volver() {

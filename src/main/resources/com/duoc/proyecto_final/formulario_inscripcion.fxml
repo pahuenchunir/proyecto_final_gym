@@ -32,18 +32,11 @@
                     <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
                 </padding>
                 <Label styleClass="titulo-seccion" text="Cliente"/>
-                <GridPane hgap="10.0" vgap="8.0">
-                    <Label text="Cliente registrado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cmbCliente" prefWidth="300.0" promptText="Selecciona un cliente" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
-                    <Label text="O registra uno nuevo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <Label text="RUT:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtRut" promptText="12345678-9" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                    <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
-                    <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
-                    <Label text="Nombre completo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtNombreCliente" promptText="Nombre y apellidos" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
-                    <Button fx:id="btnRegistrarCliente" onAction="#registrarCliente" styleClass="boton-secundario" text="Registrar cliente" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
-                </GridPane>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Cliente:"/>
+                    <ComboBox fx:id="cmbCliente" prefWidth="350.0" promptText="Selecciona un cliente"/>
+                    <Button fx:id="btnNuevoCliente" onAction="#nuevoCliente" styleClass="boton-secundario" text="Nuevo cliente"/>
+                </HBox>
             </VBox>
             <VBox spacing="8.0" styleClass="panel">
                 <padding>

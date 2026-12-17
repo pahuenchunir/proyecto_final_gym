@@ -3,10 +3,10 @@ package com.duoc.proyecto_final.dao;
 import com.duoc.proyecto_final.database.DatabaseConnection;
 import com.duoc.proyecto_final.exception.DataAccessException;
 import com.duoc.proyecto_final.model.ClaseGrupal;
+import com.duoc.proyecto_final.model.Cliente;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.model.Musculacion;
 import com.duoc.proyecto_final.model.Personalizado;
-import com.duoc.proyecto_final.model.Cliente;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
