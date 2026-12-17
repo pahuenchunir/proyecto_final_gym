@@ -1,5 +1,7 @@
 # Gimnasio - Inscripciones
 
+Un gimnasio de barrio que ofrece tres tipos de planes: musculación con máquinas, clases grupales y entrenamiento personalizado.
+
 Aplicación de escritorio en **JavaFX + MySQL** para registrar las inscripciones de los clientes de un gimnasio, conocer su estado y calcular la mensualidad de cada plan.
 
 Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientada a Objetos** (Duoc UC), con la variante **R2** (límite de inscripciones por cliente) e **I1** (tema acorde al contexto). La ficha completa del caso está en [`docs/ficha_propuesta.md`](docs/ficha_propuesta.md).
