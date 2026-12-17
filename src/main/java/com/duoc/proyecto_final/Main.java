@@ -2,6 +2,7 @@ package com.duoc.proyecto_final;
 
 import com.duoc.proyecto_final.controller.FormularioClienteController;
 import com.duoc.proyecto_final.controller.FormularioInscripcionController;
+import com.duoc.proyecto_final.controller.PrincipalController;
 import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.dao.InscripcionDao;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
@@ -11,7 +12,6 @@ import com.duoc.proyecto_final.repository.ClienteRepository;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
@@ -21,8 +21,7 @@ import java.io.IOException;
 public class Main extends Application {
 
     private static BorderPane contenedor;
-    private static Parent vistaFormularioInscripcion;
-    private static FormularioInscripcionController formularioInscripcionController;
+    private static PrincipalController principalController;
     private static InscripcionRepository inscripcionRepository;
     private static ClienteRepository clienteRepository;
 
@@ -37,6 +36,7 @@ public class Main extends Application {
     public void start(Stage ventanaPrincipal) throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("principal.fxml"));
         contenedor = loader.load();
+        principalController = loader.getController();
         ventanaPrincipal.setTitle("Gimnasio - Clientes e inscripciones");
         ventanaPrincipal.setScene(new Scene(contenedor, 1100, 760));
         mostrarInscripciones();
@@ -46,6 +46,7 @@ public class Main extends Application {
     public static void mostrarInscripciones() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("inscripciones.fxml"));
         contenedor.setCenter(loader.load());
+        principalController.marcarInscripciones();
     }
 
     public static void mostrarFormularioInscripcion() throws IOException {
@@ -57,31 +58,22 @@ public class Main extends Application {
         controller.setInscripcion(inscripcion);
     }
 
+    public static void mostrarFormularioInscripcion(Cliente cliente) throws IOException {
+        FormularioInscripcionController controller = cargarFormularioInscripcion();
+        controller.seleccionarCliente(cliente);
+    }
+
     private static FormularioInscripcionController cargarFormularioInscripcion() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_inscripcion.fxml"));
-        vistaFormularioInscripcion = loader.load();
-        formularioInscripcionController = loader.getController();
-        contenedor.setCenter(vistaFormularioInscripcion);
-        return formularioInscripcionController;
-    }
-
-    public static void mostrarNuevoClienteDesdeInscripcion() throws IOException {
-        FormularioClienteController controller = cargarFormularioCliente();
-        controller.setDesdeInscripcion();
-    }
-
-    public static void volverAFormularioInscripcion() {
-        contenedor.setCenter(vistaFormularioInscripcion);
-    }
-
-    public static void volverAFormularioInscripcion(Cliente cliente) {
-        formularioInscripcionController.seleccionarClienteNuevo(cliente);
-        contenedor.setCenter(vistaFormularioInscripcion);
+        contenedor.setCenter(loader.load());
+        principalController.marcarInscripciones();
+        return loader.getController();
     }
 
     public static void mostrarClientes() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("clientes.fxml"));
         contenedor.setCenter(loader.load());
+        principalController.marcarClientes();
     }
 
     public static void mostrarFormularioCliente() throws IOException {
@@ -96,6 +88,7 @@ public class Main extends Application {
     private static FormularioClienteController cargarFormularioCliente() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_cliente.fxml"));
         contenedor.setCenter(loader.load());
+        principalController.marcarClientes();
         return loader.getController();
     }
 
