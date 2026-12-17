@@ -37,6 +37,13 @@ public class Main extends Application {
         stage.setScene(escena);
     }
 
+    public static void mostrarFormulario() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario.fxml"));
+        Scene escena = new Scene(loader.load(), 820, 680);
+        stage.setTitle("Gimnasio - Nueva inscripción");
+        stage.setScene(escena);
+    }
+
     public static InscripcionRepository getInscripcionRepository() {
         return inscripcionRepository;
     }

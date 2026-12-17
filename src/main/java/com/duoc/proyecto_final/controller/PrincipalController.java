@@ -9,15 +9,20 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.IOException;
+
 public class PrincipalController {
 
     @FXML
     private TextField txtBuscar;
+    @FXML
+    private Button btnNueva;
     @FXML
     private TableView<Inscripcion> tablaInscripciones;
     @FXML
@@ -57,6 +62,15 @@ public class PrincipalController {
         tablaInscripciones.setItems(datosFiltrados);
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
         cargarInscripciones();
+    }
+
+    @FXML
+    private void nuevaInscripcion() {
+        try {
+            Main.mostrarFormulario();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario.");
+        }
     }
 
     private void cargarInscripciones() {

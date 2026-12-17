@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -47,4 +48,12 @@
             </TableView>
         </VBox>
     </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="10.0"/>
+            </padding>
+            <Button fx:id="btnNueva" onAction="#nuevaInscripcion" text="Nueva inscripción"/>
+        </HBox>
+    </bottom>
 </BorderPane>
