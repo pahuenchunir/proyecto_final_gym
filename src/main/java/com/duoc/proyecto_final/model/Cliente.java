@@ -1,32 +1,32 @@
 package com.duoc.proyecto_final.model;
 
-public class Socio {
+public class Cliente {
 
-    private int idSocio;
+    private int idCliente;
     private String rut;
     private String nombre;
     private String telefono;
 
-    public Socio() {
+    public Cliente() {
     }
 
-    public Socio(String rut, String nombre, String telefono) {
+    public Cliente(String rut, String nombre, String telefono) {
         this(0, rut, nombre, telefono);
     }
 
-    public Socio(int idSocio, String rut, String nombre, String telefono) {
-        this.idSocio = idSocio;
+    public Cliente(int idCliente, String rut, String nombre, String telefono) {
+        this.idCliente = idCliente;
         this.rut = rut;
         this.nombre = nombre;
         this.telefono = telefono;
     }
 
-    public int getIdSocio() {
-        return idSocio;
+    public int getIdCliente() {
+        return idCliente;
     }
 
-    public void setIdSocio(int idSocio) {
-        this.idSocio = idSocio;
+    public void setIdCliente(int idCliente) {
+        this.idCliente = idCliente;
     }
 
     public String getRut() {

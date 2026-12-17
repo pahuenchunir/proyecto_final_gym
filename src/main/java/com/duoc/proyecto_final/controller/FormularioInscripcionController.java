@@ -5,12 +5,12 @@ import com.duoc.proyecto_final.exception.DataAccessException;
 import com.duoc.proyecto_final.exception.ReglaNegocioException;
 import com.duoc.proyecto_final.exception.ValidacionException;
 import com.duoc.proyecto_final.model.ClaseGrupal;
+import com.duoc.proyecto_final.model.Cliente;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.model.Musculacion;
 import com.duoc.proyecto_final.model.Personalizado;
-import com.duoc.proyecto_final.model.Socio;
+import com.duoc.proyecto_final.repository.ClienteRepository;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
-import com.duoc.proyecto_final.repository.SocioRepository;
 import com.duoc.proyecto_final.validacion.Validador;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -21,22 +21,16 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
-public class FormularioController {
+public class FormularioInscripcionController {
 
     private static final String[] TIPOS = {Musculacion.TIPO, ClaseGrupal.TIPO, Personalizado.TIPO};
 
     @FXML
     private Label lblTitulo;
     @FXML
-    private ComboBox<Socio> cmbSocio;
+    private ComboBox<Cliente> cmbCliente;
     @FXML
-    private TextField txtRut;
-    @FXML
-    private TextField txtTelefono;
-    @FXML
-    private TextField txtNombreSocio;
-    @FXML
-    private Button btnRegistrarSocio;
+    private Button btnNuevoCliente;
     @FXML
     private ComboBox<String> cmbTipo;
     @FXML
@@ -65,7 +59,7 @@ public class FormularioController {
     private Button btnGuardar;
 
     private final InscripcionRepository inscripcionRepository = Main.getInscripcionRepository();
-    private final SocioRepository socioRepository = Main.getSocioRepository();
+    private final ClienteRepository clienteRepository = Main.getClienteRepository();
     private Inscripcion inscripcionEditada;
 
     @FXML
@@ -79,13 +73,13 @@ public class FormularioController {
         cmbNivel.getItems().addAll(Personalizado.NIVELES);
         cmbTipo.valueProperty().addListener((obs, anterior, nuevo) -> habilitarCamposTipo(nuevo));
         habilitarCamposTipo(null);
-        cargarSocios();
+        cargarClientes();
     }
 
     public void setInscripcion(Inscripcion inscripcion) {
         inscripcionEditada = inscripcion;
         lblTitulo.setText("Editar inscripción " + inscripcion.getCodigo());
-        seleccionarSocio(inscripcion.getSocio());
+        seleccionarCliente(inscripcion.getCliente());
         cmbTipo.setValue(inscripcion.getTipo());
         cmbTipo.setDisable(true);
         txtCodigo.setText(inscripcion.getCodigo());
@@ -109,26 +103,19 @@ public class FormularioController {
         }
     }
 
+    public void seleccionarClienteNuevo(Cliente cliente) {
+        cmbCliente.getItems().add(cliente);
+        cmbCliente.setValue(cliente);
+        cmbCliente.setPromptText("Selecciona un cliente");
+        limpiarError();
+    }
+
     @FXML
-    private void registrarSocio() {
+    private void nuevoCliente() {
         try {
-            String rut = Validador.validarFormato(txtRut.getText(), Validador.FORMATO_RUT, "RUT", "12345678-9").toUpperCase();
-            String nombre = Validador.validarLargo(txtNombreSocio.getText(), "Nombre completo", Validador.LARGO_MAXIMO_NOMBRE);
-            String telefono = Validador.validarFormato(txtTelefono.getText(), Validador.FORMATO_TELEFONO, "Teléfono", "912345678");
-            Socio socio = socioRepository.registrar(new Socio(rut, nombre, telefono));
-            cmbSocio.getItems().add(socio);
-            cmbSocio.setValue(socio);
-            txtRut.clear();
-            txtNombreSocio.clear();
-            txtTelefono.clear();
-            limpiarError();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Socio registrado", "El socio " + socio.getNombre() + " quedó registrado y seleccionado.");
-        } catch (ValidacionException e) {
-            mostrarError(e.getMessage());
-        } catch (ReglaNegocioException e) {
-            mostrarError(e.getMessage());
-        } catch (DataAccessException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+            Main.mostrarNuevoClienteDesdeInscripcion();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario de cliente.");
         }
     }
 
@@ -141,7 +128,7 @@ public class FormularioController {
             } else {
                 inscripcionRepository.actualizar(inscripcion);
             }
-            Main.mostrarPrincipal();
+            Main.mostrarInscripciones();
         } catch (ValidacionException e) {
             mostrarError(e.getMessage());
         } catch (ReglaNegocioException e) {
@@ -149,23 +136,23 @@ public class FormularioController {
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         } catch (IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la vista principal.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la lista de inscripciones.");
         }
     }
 
     @FXML
     private void cancelar() {
         try {
-            Main.mostrarPrincipal();
+            Main.mostrarInscripciones();
         } catch (IOException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la vista principal.");
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la lista de inscripciones.");
         }
     }
 
     private Inscripcion crearInscripcion() throws ValidacionException {
-        Socio socio = cmbSocio.getValue();
-        if (socio == null) {
-            throw new ValidacionException("Selecciona un socio registrado o registra uno nuevo.");
+        Cliente cliente = cmbCliente.getValue();
+        if (cliente == null) {
+            throw new ValidacionException("Selecciona un cliente o regístralo con el botón Nuevo cliente.");
         }
         String tipo = Validador.validarOpcion(cmbTipo.getValue(), TIPOS, "Tipo");
         int meses = Validador.validarRango(txtMeses.getText(), "Meses contratados", Inscripcion.MESES_MINIMO, Inscripcion.MESES_MAXIMO);
@@ -176,17 +163,17 @@ public class FormularioController {
                 String codigoMusculacion = Validador.validarCodigo(txtCodigo.getText(), Musculacion.PREFIJO);
                 String horario = Validador.validarOpcion(cmbHorario.getValue(), Musculacion.HORARIOS, "Horario");
                 int dias = Validador.validarRango(txtDias.getText(), "Días por semana", Musculacion.DIAS_MINIMO, Musculacion.DIAS_MAXIMO);
-                return new Musculacion(codigoMusculacion, socio, meses, estado, horario, dias);
+                return new Musculacion(codigoMusculacion, cliente, meses, estado, horario, dias);
             case ClaseGrupal.TIPO:
                 String codigoClase = Validador.validarCodigo(txtCodigo.getText(), ClaseGrupal.PREFIJO);
                 String disciplina = Validador.validarOpcion(cmbDisciplina.getValue(), ClaseGrupal.DISCIPLINAS, "Disciplina");
                 int clases = Validador.validarRango(txtClases.getText(), "Clases por semana", ClaseGrupal.CLASES_MINIMO, ClaseGrupal.CLASES_MAXIMO);
-                return new ClaseGrupal(codigoClase, socio, meses, estado, disciplina, clases);
+                return new ClaseGrupal(codigoClase, cliente, meses, estado, disciplina, clases);
             default:
                 String codigoPersonalizado = Validador.validarCodigo(txtCodigo.getText(), Personalizado.PREFIJO);
                 String nivel = Validador.validarOpcion(cmbNivel.getValue(), Personalizado.NIVELES, "Nivel");
                 int sesiones = Validador.validarRango(txtSesiones.getText(), "Sesiones por semana", Personalizado.SESIONES_MINIMO, Personalizado.SESIONES_MAXIMO);
-                return new Personalizado(codigoPersonalizado, socio, meses, estado, nivel, sesiones);
+                return new Personalizado(codigoPersonalizado, cliente, meses, estado, nivel, sesiones);
         }
     }
 
@@ -211,18 +198,21 @@ public class FormularioController {
         }
     }
 
-    private void seleccionarSocio(Socio socio) {
-        for (Socio opcion : cmbSocio.getItems()) {
-            if (opcion.getIdSocio() == socio.getIdSocio()) {
-                cmbSocio.setValue(opcion);
+    private void seleccionarCliente(Cliente cliente) {
+        for (Cliente opcion : cmbCliente.getItems()) {
+            if (opcion.getIdCliente() == cliente.getIdCliente()) {
+                cmbCliente.setValue(opcion);
                 return;
             }
         }
     }
 
-    private void cargarSocios() {
+    private void cargarClientes() {
         try {
-            cmbSocio.getItems().setAll(socioRepository.listar());
+            cmbCliente.getItems().setAll(clienteRepository.listar());
+            if (cmbCliente.getItems().isEmpty()) {
+                cmbCliente.setPromptText("No hay clientes registrados: usa Nuevo cliente");
+            }
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }

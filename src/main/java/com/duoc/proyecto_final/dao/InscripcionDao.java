@@ -10,7 +10,7 @@ public interface InscripcionDao {
 
     Inscripcion buscarPorCodigo(String codigo);
 
-    int contarPorSocio(int idSocio);
+    int contarPorCliente(int idCliente);
 
     void insertar(Inscripcion inscripcion);
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.duoc.proyecto_final.controller.ClientesController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+    </padding>
+    <Label styleClass="titulo-vista" text="Clientes"/>
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label styleClass="titulo-seccion" text="Buscar:"/>
+        <TextField fx:id="txtBuscar" prefWidth="380.0" promptText="RUT o nombre del cliente"/>
+    </HBox>
+    <TableView fx:id="tablaClientes" styleClass="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRut" prefWidth="150.0" text="RUT"/>
+            <TableColumn fx:id="colNombre" prefWidth="350.0" text="Nombre completo"/>
+            <TableColumn fx:id="colTelefono" prefWidth="150.0" text="Teléfono"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnAgregar" onAction="#agregarCliente" styleClass="boton-principal" text="Agregar"/>
+        <Button fx:id="btnEditar" onAction="#editarCliente" styleClass="boton-secundario" text="Editar"/>
+        <Button fx:id="btnEliminar" onAction="#eliminarCliente" styleClass="boton-peligro" text="Eliminar"/>
+    </HBox>
+</VBox>
