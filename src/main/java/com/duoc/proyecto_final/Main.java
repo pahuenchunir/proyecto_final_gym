@@ -1,0 +1,51 @@
+package com.duoc.proyecto_final;
+
+import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
+import com.duoc.proyecto_final.dao.SocioDaoMySql;
+import com.duoc.proyecto_final.repository.InscripcionRepository;
+import com.duoc.proyecto_final.repository.SocioRepository;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+public class Main extends Application {
+
+    private static Stage stage;
+    private static InscripcionRepository inscripcionRepository;
+    private static SocioRepository socioRepository;
+
+    @Override
+    public void init() {
+        inscripcionRepository = new InscripcionRepository(new InscripcionDaoMySql());
+        socioRepository = new SocioRepository(new SocioDaoMySql());
+    }
+
+    @Override
+    public void start(Stage ventanaPrincipal) throws IOException {
+        stage = ventanaPrincipal;
+        mostrarPrincipal();
+        stage.show();
+    }
+
+    public static void mostrarPrincipal() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("principal.fxml"));
+        Scene escena = new Scene(loader.load(), 1100, 620);
+        stage.setTitle("Gimnasio - Inscripciones");
+        stage.setScene(escena);
+    }
+
+    public static InscripcionRepository getInscripcionRepository() {
+        return inscripcionRepository;
+    }
+
+    public static SocioRepository getSocioRepository() {
+        return socioRepository;
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
