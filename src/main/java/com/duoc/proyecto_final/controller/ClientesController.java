@@ -37,6 +37,8 @@ public class ClientesController {
     private Button btnEditar;
     @FXML
     private Button btnEliminar;
+    @FXML
+    private Button btnCrearInscripcion;
 
     private final ClienteRepository clienteRepository = Main.getClienteRepository();
     private final ObservableList<Cliente> datos = FXCollections.observableArrayList();
@@ -97,6 +99,20 @@ public class ClientesController {
             mostrarAlerta(Alert.AlertType.WARNING, "No se puede eliminar", e.getMessage());
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void crearInscripcion() {
+        Cliente seleccionado = tablaClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona en la tabla el cliente al que quieres crearle una inscripción.");
+            return;
+        }
+        try {
+            Main.mostrarFormularioInscripcion(seleccionado);
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario de inscripción.");
         }
     }
 

@@ -17,15 +17,9 @@ public class PrincipalController {
     private Button btnClientes;
 
     @FXML
-    private void initialize() {
-        marcarActivo(btnInscripciones);
-    }
-
-    @FXML
     private void mostrarInscripciones() {
         try {
             Main.mostrarInscripciones();
-            marcarActivo(btnInscripciones);
         } catch (IOException e) {
             mostrarError("No se pudo abrir la vista de inscripciones.");
         }
@@ -35,10 +29,17 @@ public class PrincipalController {
     private void mostrarClientes() {
         try {
             Main.mostrarClientes();
-            marcarActivo(btnClientes);
         } catch (IOException e) {
             mostrarError("No se pudo abrir la vista de clientes.");
         }
+    }
+
+    public void marcarInscripciones() {
+        marcarActivo(btnInscripciones);
+    }
+
+    public void marcarClientes() {
+        marcarActivo(btnClientes);
     }
 
     private void marcarActivo(Button boton) {

@@ -32,11 +32,13 @@ Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientad
 La ventana tiene una barra fija con dos secciones:
 
 - **Inscripciones:** tabla con búsqueda y botones Agregar, Editar y Eliminar.
-- **Clientes:** tabla con búsqueda por RUT o nombre y botones Agregar, Editar (el RUT no se modifica) y Eliminar. No se puede eliminar un cliente que tenga inscripciones.
+- **Clientes:** tabla con búsqueda por RUT o nombre y botones Crear inscripción (abre el formulario de inscripción con el cliente seleccionado), Agregar, Editar (el RUT no se modifica) y Eliminar. No se puede eliminar un cliente que tenga inscripciones.
+
+Un formulario de cliente siempre vuelve a Clientes y uno de inscripción siempre vuelve a Inscripciones, sin importar desde dónde se abrió.
 
 | Requisito | Cómo se cumple |
 |---|---|
-| RF1 Registrar | Formulario en una vista secundaria; el cliente se elige de la lista o se crea con el botón Nuevo cliente, que vuelve a la inscripción con el cliente seleccionado |
+| RF1 Registrar | Formulario en una vista secundaria; el cliente se elige de la lista, se crea con el botón Nuevo cliente o se parte desde Clientes con Crear inscripción |
 | RF2 Tabla | Código, tipo, cliente, detalle, meses, estado, mensualidad y horas con entrenador |
 | RF3 Búsqueda | En tiempo real por código, RUT o nombre del cliente (`FilteredList`) |
 | RF4 Editar | El formulario se abre con los datos cargados; el código y el tipo no se pueden editar |
