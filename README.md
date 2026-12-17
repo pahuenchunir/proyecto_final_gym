@@ -29,9 +29,14 @@ Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientad
 
 ## Funcionalidades
 
+La ventana tiene una barra fija con dos secciones:
+
+- **Inscripciones:** tabla con búsqueda y botones Agregar, Editar y Eliminar.
+- **Clientes:** tabla con búsqueda por RUT o nombre y botones Agregar, Editar (el RUT no se modifica) y Eliminar. No se puede eliminar un cliente que tenga inscripciones.
+
 | Requisito | Cómo se cumple |
 |---|---|
-| RF1 Registrar | Formulario en una vista secundaria; el cliente se elige de la lista o se registra ahí mismo |
+| RF1 Registrar | Formulario en una vista secundaria; el cliente se elige de la lista o se crea con el botón Nuevo cliente, que vuelve a la inscripción con el cliente seleccionado |
 | RF2 Tabla | Código, tipo, cliente, detalle, meses, estado, mensualidad y horas con entrenador |
 | RF3 Búsqueda | En tiempo real por código, RUT o nombre del cliente (`FilteredList`) |
 | RF4 Editar | El formulario se abre con los datos cargados; el código y el tipo no se pueden editar |
@@ -54,7 +59,7 @@ Vista (FXML) -> Controller -> Repository -> DAO (interfaz) -> DAO MySQL -> Datab
 | `dao` | Interfaces `InscripcionDao` y `ClienteDao` y sus implementaciones MySQL con `PreparedStatement` |
 | `database` | `DatabaseConnection`: único lugar con los parámetros de conexión |
 | `repository` | `InscripcionRepository` y `ClienteRepository`: reglas del negocio (R2, código y RUT únicos) |
-| `controller` | `PrincipalController` y `FormularioController` |
+| `controller` | `PrincipalController` (barra de menú), `InscripcionesController`, `FormularioInscripcionController`, `ClientesController` y `FormularioClienteController` |
 | `validacion` | `Validador`: campos obligatorios, rangos, formatos y listas cerradas |
 | `exception` | `DataAccessException`, `ValidacionException` y `ReglaNegocioException` |
 
