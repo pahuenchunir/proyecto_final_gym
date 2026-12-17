@@ -6,14 +6,18 @@ import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class PrincipalController {
 
+    @FXML
+    private TextField txtBuscar;
     @FXML
     private TableView<Inscripcion> tablaInscripciones;
     @FXML
@@ -37,6 +41,7 @@ public class PrincipalController {
 
     private final InscripcionRepository inscripcionRepository = Main.getInscripcionRepository();
     private final ObservableList<Inscripcion> datos = FXCollections.observableArrayList();
+    private final FilteredList<Inscripcion> datosFiltrados = new FilteredList<>(datos);
 
     @FXML
     private void initialize() {
@@ -49,7 +54,8 @@ public class PrincipalController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         colMensualidad.setCellValueFactory(new PropertyValueFactory<>("mensualidad"));
         colHorasEntrenador.setCellValueFactory(new PropertyValueFactory<>("horasEntrenador"));
-        tablaInscripciones.setItems(datos);
+        tablaInscripciones.setItems(datosFiltrados);
+        txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
         cargarInscripciones();
     }
 
@@ -59,6 +65,20 @@ public class PrincipalController {
         } catch (DataAccessException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText().trim().toLowerCase();
+        datosFiltrados.setPredicate(inscripcion -> coincideBusqueda(inscripcion, texto));
+    }
+
+    private boolean coincideBusqueda(Inscripcion inscripcion, String texto) {
+        if (texto.isEmpty()) {
+            return true;
+        }
+        return inscripcion.getCodigo().toLowerCase().contains(texto)
+                || inscripcion.getRutSocio().toLowerCase().contains(texto)
+                || inscripcion.getNombreSocio().toLowerCase().contains(texto);
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
