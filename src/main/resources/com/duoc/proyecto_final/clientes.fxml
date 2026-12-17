@@ -31,6 +31,7 @@
         </columnResizePolicy>
     </TableView>
     <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnCrearInscripcion" onAction="#crearInscripcion" styleClass="boton-principal" text="Crear inscripción"/>
         <Button fx:id="btnAgregar" onAction="#agregarCliente" styleClass="boton-principal" text="Agregar"/>
         <Button fx:id="btnEditar" onAction="#editarCliente" styleClass="boton-secundario" text="Editar"/>
         <Button fx:id="btnEliminar" onAction="#eliminarCliente" styleClass="boton-peligro" text="Eliminar"/>

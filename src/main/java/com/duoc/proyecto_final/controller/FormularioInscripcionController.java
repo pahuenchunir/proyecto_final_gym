@@ -103,17 +103,10 @@ public class FormularioInscripcionController {
         }
     }
 
-    public void seleccionarClienteNuevo(Cliente cliente) {
-        cmbCliente.getItems().add(cliente);
-        cmbCliente.setValue(cliente);
-        cmbCliente.setPromptText("Selecciona un cliente");
-        limpiarError();
-    }
-
     @FXML
     private void nuevoCliente() {
         try {
-            Main.mostrarNuevoClienteDesdeInscripcion();
+            Main.mostrarFormularioCliente();
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario de cliente.");
         }
@@ -198,7 +191,7 @@ public class FormularioInscripcionController {
         }
     }
 
-    private void seleccionarCliente(Cliente cliente) {
+    public void seleccionarCliente(Cliente cliente) {
         for (Cliente opcion : cmbCliente.getItems()) {
             if (opcion.getIdCliente() == cliente.getIdCliente()) {
                 cmbCliente.setValue(opcion);
