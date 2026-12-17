@@ -1,9 +1,11 @@
 package com.duoc.proyecto_final;
 
+import com.duoc.proyecto_final.controller.FormularioClienteController;
 import com.duoc.proyecto_final.controller.FormularioInscripcionController;
 import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.dao.InscripcionDao;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
+import com.duoc.proyecto_final.model.Cliente;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.repository.ClienteRepository;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
@@ -54,6 +56,26 @@ public class Main extends Application {
 
     private static FormularioInscripcionController cargarFormularioInscripcion() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_inscripcion.fxml"));
+        contenedor.setCenter(loader.load());
+        return loader.getController();
+    }
+
+    public static void mostrarClientes() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("clientes.fxml"));
+        contenedor.setCenter(loader.load());
+    }
+
+    public static void mostrarFormularioCliente() throws IOException {
+        cargarFormularioCliente();
+    }
+
+    public static void mostrarFormularioCliente(Cliente cliente) throws IOException {
+        FormularioClienteController controller = cargarFormularioCliente();
+        controller.setCliente(cliente);
+    }
+
+    private static FormularioClienteController cargarFormularioCliente() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_cliente.fxml"));
         contenedor.setCenter(loader.load());
         return loader.getController();
     }

@@ -13,6 +13,8 @@ public class PrincipalController {
 
     @FXML
     private Button btnInscripciones;
+    @FXML
+    private Button btnClientes;
 
     @FXML
     private void initialize() {
@@ -29,8 +31,19 @@ public class PrincipalController {
         }
     }
 
+    @FXML
+    private void mostrarClientes() {
+        try {
+            Main.mostrarClientes();
+            marcarActivo(btnClientes);
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la vista de clientes.");
+        }
+    }
+
     private void marcarActivo(Button boton) {
         btnInscripciones.getStyleClass().remove(CLASE_ACTIVO);
+        btnClientes.getStyleClass().remove(CLASE_ACTIVO);
         boton.getStyleClass().add(CLASE_ACTIVO);
     }
 
