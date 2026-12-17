@@ -18,14 +18,14 @@ public class ClaseGrupal extends Inscripcion implements ConEntrenador {
     public ClaseGrupal() {
     }
 
-    public ClaseGrupal(String codigo, Socio socio, int meses, String disciplina, int clasesSemana) {
-        super(codigo, socio, meses);
+    public ClaseGrupal(String codigo, Cliente cliente, int meses, String disciplina, int clasesSemana) {
+        super(codigo, cliente, meses);
         this.disciplina = disciplina;
         this.clasesSemana = clasesSemana;
     }
 
-    public ClaseGrupal(String codigo, Socio socio, int meses, String estado, String disciplina, int clasesSemana) {
-        super(codigo, socio, meses, estado);
+    public ClaseGrupal(String codigo, Cliente cliente, int meses, String estado, String disciplina, int clasesSemana) {
+        super(codigo, cliente, meses, estado);
         this.disciplina = disciplina;
         this.clasesSemana = clasesSemana;
     }

@@ -2,20 +2,20 @@
 
 ```mermaid
 erDiagram
-    SOCIO ||--o{ INSCRIPCION : "tiene"
+    CLIENTE ||--o{ INSCRIPCION : "tiene"
     INSCRIPCION ||--o| MUSCULACION : "es"
     INSCRIPCION ||--o| CLASE_GRUPAL : "es"
     INSCRIPCION ||--o| PERSONALIZADO : "es"
 
-    SOCIO {
-        INT id_socio PK
+    CLIENTE {
+        INT id_cliente PK
         VARCHAR rut UK
         VARCHAR nombre
         VARCHAR telefono
     }
     INSCRIPCION {
         VARCHAR codigo PK
-        INT id_socio FK
+        INT id_cliente FK
         INT meses
         VARCHAR estado
     }
@@ -38,7 +38,7 @@ erDiagram
 
 ## Decisiones de normalización
 
-- **Socio** e **inscripción** van en tablas separadas: los datos del socio se guardan una sola vez y cada inscripción solo guarda `id_socio` (relación uno a muchos).
+- **Cliente** e **inscripción** van en tablas separadas: los datos del cliente se guardan una sola vez y cada inscripción solo guarda `id_cliente` (relación uno a muchos).
 - La herencia del modelo se guarda como **una tabla por subtipo**: `inscripcion` tiene los datos comunes y cada subtabla (`musculacion`, `clase_grupal`, `personalizado`) tiene los datos propios de su tipo, con `codigo` como clave primaria y foránea a la vez. Así ninguna fila tiene columnas vacías de otros tipos.
 - El tipo no se guarda como columna: se deduce de la subtabla que tiene la fila (y coincide con el prefijo del código). Guardarlo aparte sería un dato redundante.
 - La **mensualidad** no se guarda: es un valor calculado a partir de los datos de cada tipo.

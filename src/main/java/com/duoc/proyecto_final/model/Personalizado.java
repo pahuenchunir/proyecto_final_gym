@@ -19,14 +19,14 @@ public class Personalizado extends Inscripcion implements ConEntrenador {
     public Personalizado() {
     }
 
-    public Personalizado(String codigo, Socio socio, int meses, String nivel, int sesionesSemana) {
-        super(codigo, socio, meses);
+    public Personalizado(String codigo, Cliente cliente, int meses, String nivel, int sesionesSemana) {
+        super(codigo, cliente, meses);
         this.nivel = nivel;
         this.sesionesSemana = sesionesSemana;
     }
 
-    public Personalizado(String codigo, Socio socio, int meses, String estado, String nivel, int sesionesSemana) {
-        super(codigo, socio, meses, estado);
+    public Personalizado(String codigo, Cliente cliente, int meses, String estado, String nivel, int sesionesSemana) {
+        super(codigo, cliente, meses, estado);
         this.nivel = nivel;
         this.sesionesSemana = sesionesSemana;
     }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.duoc.proyecto_final.controller.FormularioClienteController">
+    <padding>
+        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+    </padding>
+    <Label fx:id="lblTitulo" styleClass="titulo-vista" text="Nuevo cliente"/>
+    <Label text="Completa los datos y presiona Guardar"/>
+    <VBox spacing="8.0" styleClass="panel">
+        <padding>
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+        </padding>
+        <Label styleClass="titulo-seccion" text="Datos del cliente"/>
+        <GridPane hgap="10.0" vgap="8.0">
+            <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtRut" prefWidth="200.0" promptText="12345678-9" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Nombre completo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombre" prefWidth="350.0" promptText="Nombre y apellidos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefono" prefWidth="200.0" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+    <Label fx:id="lblError" styleClass="error" wrapText="true"/>
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnCancelar" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar"/>
+        <Button fx:id="btnGuardar" onAction="#guardar" styleClass="boton-principal" text="Guardar"/>
+    </HBox>
+</VBox>

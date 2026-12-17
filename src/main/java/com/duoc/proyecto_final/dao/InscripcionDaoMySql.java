@@ -3,10 +3,10 @@ package com.duoc.proyecto_final.dao;
 import com.duoc.proyecto_final.database.DatabaseConnection;
 import com.duoc.proyecto_final.exception.DataAccessException;
 import com.duoc.proyecto_final.model.ClaseGrupal;
+import com.duoc.proyecto_final.model.Cliente;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.model.Musculacion;
 import com.duoc.proyecto_final.model.Personalizado;
-import com.duoc.proyecto_final.model.Socio;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,10 +18,10 @@ import java.util.List;
 public class InscripcionDaoMySql implements InscripcionDao {
 
     private static final String SELECT_INSCRIPCION =
-            "SELECT i.codigo, i.meses, i.estado, s.id_socio, s.rut, s.nombre, s.telefono, "
+            "SELECT i.codigo, i.meses, i.estado, s.id_cliente, s.rut, s.nombre, s.telefono, "
                     + "m.horario, m.dias_semana, c.disciplina, c.clases_semana, p.nivel, p.sesiones_semana "
                     + "FROM inscripcion i "
-                    + "INNER JOIN socio s ON i.id_socio = s.id_socio "
+                    + "INNER JOIN cliente s ON i.id_cliente = s.id_cliente "
                     + "LEFT JOIN musculacion m ON i.codigo = m.codigo "
                     + "LEFT JOIN clase_grupal c ON i.codigo = c.codigo "
                     + "LEFT JOIN personalizado p ON i.codigo = p.codigo";
@@ -63,26 +63,26 @@ public class InscripcionDaoMySql implements InscripcionDao {
     }
 
     @Override
-    public int contarPorSocio(int idSocio) {
-        String sql = "SELECT COUNT(*) AS cantidad FROM inscripcion WHERE id_socio = ?";
+    public int contarPorCliente(int idCliente) {
+        String sql = "SELECT COUNT(*) AS cantidad FROM inscripcion WHERE id_cliente = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, idSocio);
+            ps.setInt(1, idCliente);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt("cantidad");
                 }
             }
         } catch (SQLException e) {
-            throw new DataAccessException("No se pudieron contar las inscripciones del socio.", e);
+            throw new DataAccessException("No se pudieron contar las inscripciones del cliente.", e);
         }
         return 0;
     }
 
     @Override
     public void insertar(Inscripcion inscripcion) {
-        String sql = "INSERT INTO inscripcion(codigo, id_socio, meses, estado) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO inscripcion(codigo, id_cliente, meses, estado) VALUES (?, ?, ?, ?)";
         Connection con = null;
 
         try {
@@ -90,7 +90,7 @@ public class InscripcionDaoMySql implements InscripcionDao {
             con.setAutoCommit(false);
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, inscripcion.getCodigo());
-                ps.setInt(2, inscripcion.getSocio().getIdSocio());
+                ps.setInt(2, inscripcion.getCliente().getIdCliente());
                 ps.setInt(3, inscripcion.getMeses());
                 ps.setString(4, inscripcion.getEstado());
                 verificarFilas(ps.executeUpdate(), inscripcion.getCodigo());
@@ -107,14 +107,14 @@ public class InscripcionDaoMySql implements InscripcionDao {
 
     @Override
     public void actualizar(Inscripcion inscripcion) {
-        String sql = "UPDATE inscripcion SET id_socio = ?, meses = ?, estado = ? WHERE codigo = ?";
+        String sql = "UPDATE inscripcion SET id_cliente = ?, meses = ?, estado = ? WHERE codigo = ?";
         Connection con = null;
 
         try {
             con = DatabaseConnection.getConnection();
             con.setAutoCommit(false);
             try (PreparedStatement ps = con.prepareStatement(sql)) {
-                ps.setInt(1, inscripcion.getSocio().getIdSocio());
+                ps.setInt(1, inscripcion.getCliente().getIdCliente());
                 ps.setInt(2, inscripcion.getMeses());
                 ps.setString(3, inscripcion.getEstado());
                 ps.setString(4, inscripcion.getCodigo());
@@ -236,8 +236,8 @@ public class InscripcionDaoMySql implements InscripcionDao {
     }
 
     private Inscripcion mapear(ResultSet rs) throws SQLException {
-        Socio socio = new Socio(
-                rs.getInt("id_socio"),
+        Cliente cliente = new Cliente(
+                rs.getInt("id_cliente"),
                 rs.getString("rut"),
                 rs.getString("nombre"),
                 rs.getString("telefono")
@@ -247,11 +247,11 @@ public class InscripcionDaoMySql implements InscripcionDao {
         String estado = rs.getString("estado");
 
         if (rs.getString("horario") != null) {
-            return new Musculacion(codigo, socio, meses, estado, rs.getString("horario"), rs.getInt("dias_semana"));
+            return new Musculacion(codigo, cliente, meses, estado, rs.getString("horario"), rs.getInt("dias_semana"));
         }
         if (rs.getString("disciplina") != null) {
-            return new ClaseGrupal(codigo, socio, meses, estado, rs.getString("disciplina"), rs.getInt("clases_semana"));
+            return new ClaseGrupal(codigo, cliente, meses, estado, rs.getString("disciplina"), rs.getInt("clases_semana"));
         }
-        return new Personalizado(codigo, socio, meses, estado, rs.getString("nivel"), rs.getInt("sesiones_semana"));
+        return new Personalizado(codigo, cliente, meses, estado, rs.getString("nivel"), rs.getInt("sesiones_semana"));
     }
 }

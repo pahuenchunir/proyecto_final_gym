@@ -19,6 +19,29 @@
     -fx-text-fill: #d9d9d9;
 }
 
+.barra-menu {
+    -fx-background-color: #2b3138;
+}
+
+.boton-menu {
+    -fx-background-color: #2b3138;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 8 20 8 20;
+}
+
+.boton-menu-activo {
+    -fx-background-color: #f26b1d;
+}
+
+.titulo-vista {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e2329;
+}
+
 .panel {
     -fx-background-color: #ffffff;
     -fx-border-color: #d0d0d0;

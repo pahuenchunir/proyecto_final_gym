@@ -6,7 +6,7 @@
 
 ## Negocio
 
-Un gimnasio de barrio que ofrece tres tipos de planes: musculación con máquinas, clases grupales y entrenamiento personalizado. Hoy anota las inscripciones de sus socios en un cuaderno, lo que provoca cobros mal calculados, códigos repetidos y socios con más planes de los permitidos. Necesita una aplicación de escritorio para registrar las inscripciones, conocer su estado y calcular la mensualidad de cada una.
+Un gimnasio de barrio que ofrece tres tipos de planes: musculación con máquinas, clases grupales y entrenamiento personalizado. Hoy anota las inscripciones de sus clientes en un cuaderno, lo que provoca cobros mal calculados, códigos repetidos y clientes con más planes de los permitidos. Necesita una aplicación de escritorio para registrar las inscripciones, conocer su estado y calcular la mensualidad de cada una.
 
 ## Elemento principal y tipos (C1)
 
@@ -15,7 +15,7 @@ Un gimnasio de barrio que ofrece tres tipos de planes: musculación con máquina
 | Dato | Regla |
 |---|---|
 | Código | Ver C5 |
-| Socio | Socio ya registrado o registrado en el momento |
+| Cliente | Cliente ya registrado o registrado en el momento |
 | Meses contratados | Entero entre 1 y 12 |
 | Estado | Ver C6 |
 
@@ -35,11 +35,11 @@ Un gimnasio de barrio que ofrece tres tipos de planes: musculación con máquina
 
 ## Comportamiento común (C3)
 
-Interfaz **ConEntrenador**, con el método `calcularHorasEntrenador()`: las horas semanales con un instructor. La implementan **Clase grupal** (1 hora por clase) y **Personalizado** (1 hora por sesión). Musculación no la implementa porque el socio entrena solo.
+Interfaz **ConEntrenador**, con el método `calcularHorasEntrenador()`: las horas semanales con un instructor. La implementan **Clase grupal** (1 hora por clase) y **Personalizado** (1 hora por sesión). Musculación no la implementa porque el cliente entrena solo.
 
 ## Entidad relacionada (C4)
 
-**Socio**: RUT (formato `12345678-9`, sin puntos), nombre completo y teléfono de 9 dígitos. Un socio puede tener varias inscripciones.
+**Cliente**: RUT (formato `12345678-9`, sin puntos), nombre completo y teléfono de 9 dígitos. Un cliente puede tener varias inscripciones.
 
 ## Identificador único (C5)
 
@@ -55,5 +55,5 @@ Pendiente, Activa, Congelada y Finalizada, en ese orden. Toda inscripción nueva
 
 ## Variantes
 
-- **R2:** un socio puede tener como máximo **3 inscripciones**.
+- **R2:** un cliente puede tener como máximo **3 inscripciones**.
 - **R3** (no sorteada): no aplica.

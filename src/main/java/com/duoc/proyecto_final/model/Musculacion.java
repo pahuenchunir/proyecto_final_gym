@@ -17,14 +17,14 @@ public class Musculacion extends Inscripcion {
     public Musculacion() {
     }
 
-    public Musculacion(String codigo, Socio socio, int meses, String horario, int diasSemana) {
-        super(codigo, socio, meses);
+    public Musculacion(String codigo, Cliente cliente, int meses, String horario, int diasSemana) {
+        super(codigo, cliente, meses);
         this.horario = horario;
         this.diasSemana = diasSemana;
     }
 
-    public Musculacion(String codigo, Socio socio, int meses, String estado, String horario, int diasSemana) {
-        super(codigo, socio, meses, estado);
+    public Musculacion(String codigo, Cliente cliente, int meses, String estado, String horario, int diasSemana) {
+        super(codigo, cliente, meses, estado);
         this.horario = horario;
         this.diasSemana = diasSemana;
     }
