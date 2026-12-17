@@ -11,4 +11,8 @@ public interface ClienteDao {
     Cliente buscarPorRut(String rut);
 
     void insertar(Cliente cliente);
+
+    void actualizar(Cliente cliente);
+
+    void eliminar(int idCliente);
 }

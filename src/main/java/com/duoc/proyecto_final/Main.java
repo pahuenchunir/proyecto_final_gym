@@ -1,6 +1,7 @@
 package com.duoc.proyecto_final;
 
 import com.duoc.proyecto_final.controller.FormularioController;
+import com.duoc.proyecto_final.dao.InscripcionDao;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
 import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.model.Inscripcion;
@@ -21,8 +22,9 @@ public class Main extends Application {
 
     @Override
     public void init() {
-        inscripcionRepository = new InscripcionRepository(new InscripcionDaoMySql());
-        clienteRepository = new ClienteRepository(new ClienteDaoMySql());
+        InscripcionDao inscripcionDao = new InscripcionDaoMySql();
+        inscripcionRepository = new InscripcionRepository(inscripcionDao);
+        clienteRepository = new ClienteRepository(new ClienteDaoMySql(), inscripcionDao);
     }
 
     @Override

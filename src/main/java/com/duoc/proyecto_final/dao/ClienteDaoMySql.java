@@ -67,6 +67,40 @@ public class ClienteDaoMySql implements ClienteDao {
         }
     }
 
+    @Override
+    public void actualizar(Cliente cliente) {
+        String sql = "UPDATE cliente SET nombre = ?, telefono = ? WHERE id_cliente = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, cliente.getNombre());
+            ps.setString(2, cliente.getTelefono());
+            ps.setInt(3, cliente.getIdCliente());
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new DataAccessException("No se actualizó el cliente con RUT " + cliente.getRut() + ".");
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("No se pudo actualizar el cliente.", e);
+        }
+    }
+
+    @Override
+    public void eliminar(int idCliente) {
+        String sql = "DELETE FROM cliente WHERE id_cliente = ?";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idCliente);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new DataAccessException("No se eliminó el cliente: ya no existe.");
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("No se pudo eliminar el cliente.", e);
+        }
+    }
+
     private Cliente mapear(ResultSet rs) throws SQLException {
         return new Cliente(
                 rs.getInt("id_cliente"),
