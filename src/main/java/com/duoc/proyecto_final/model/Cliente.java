@@ -6,6 +6,7 @@ public class Cliente {
     private String rut;
     private String nombre;
     private String telefono;
+    private int cantidadInscripciones;
 
     public Cliente() {
     }
@@ -51,6 +52,14 @@ public class Cliente {
 
     public void setTelefono(String telefono) {
         this.telefono = telefono;
+    }
+
+    public int getCantidadInscripciones() {
+        return cantidadInscripciones;
+    }
+
+    public void setCantidadInscripciones(int cantidadInscripciones) {
+        this.cantidadInscripciones = cantidadInscripciones;
     }
 
     @Override
