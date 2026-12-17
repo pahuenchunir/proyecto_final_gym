@@ -1,7 +1,9 @@
 package com.duoc.proyecto_final;
 
+import com.duoc.proyecto_final.controller.FormularioController;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
 import com.duoc.proyecto_final.dao.SocioDaoMySql;
+import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
 import com.duoc.proyecto_final.repository.SocioRepository;
 import javafx.application.Application;
@@ -41,6 +43,15 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario.fxml"));
         Scene escena = new Scene(loader.load(), 820, 680);
         stage.setTitle("Gimnasio - Nueva inscripción");
+        stage.setScene(escena);
+    }
+
+    public static void mostrarFormulario(Inscripcion inscripcion) throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario.fxml"));
+        Scene escena = new Scene(loader.load(), 820, 680);
+        FormularioController controller = loader.getController();
+        controller.setInscripcion(inscripcion);
+        stage.setTitle("Gimnasio - Editar inscripción " + inscripcion.getCodigo());
         stage.setScene(escena);
     }
 

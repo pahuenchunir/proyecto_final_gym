@@ -66,6 +66,7 @@ public class FormularioController {
 
     private final InscripcionRepository inscripcionRepository = Main.getInscripcionRepository();
     private final SocioRepository socioRepository = Main.getSocioRepository();
+    private Inscripcion inscripcionEditada;
 
     @FXML
     private void initialize() {
@@ -79,6 +80,33 @@ public class FormularioController {
         cmbTipo.valueProperty().addListener((obs, anterior, nuevo) -> habilitarCamposTipo(nuevo));
         habilitarCamposTipo(null);
         cargarSocios();
+    }
+
+    public void setInscripcion(Inscripcion inscripcion) {
+        inscripcionEditada = inscripcion;
+        lblTitulo.setText("Editar inscripción " + inscripcion.getCodigo());
+        seleccionarSocio(inscripcion.getSocio());
+        cmbTipo.setValue(inscripcion.getTipo());
+        cmbTipo.setDisable(true);
+        txtCodigo.setText(inscripcion.getCodigo());
+        txtCodigo.setDisable(true);
+        txtMeses.setText(String.valueOf(inscripcion.getMeses()));
+        cmbEstado.setValue(inscripcion.getEstado());
+        cmbEstado.setDisable(false);
+
+        if (inscripcion instanceof Musculacion) {
+            Musculacion musculacion = (Musculacion) inscripcion;
+            cmbHorario.setValue(musculacion.getHorario());
+            txtDias.setText(String.valueOf(musculacion.getDiasSemana()));
+        } else if (inscripcion instanceof ClaseGrupal) {
+            ClaseGrupal claseGrupal = (ClaseGrupal) inscripcion;
+            cmbDisciplina.setValue(claseGrupal.getDisciplina());
+            txtClases.setText(String.valueOf(claseGrupal.getClasesSemana()));
+        } else if (inscripcion instanceof Personalizado) {
+            Personalizado personalizado = (Personalizado) inscripcion;
+            cmbNivel.setValue(personalizado.getNivel());
+            txtSesiones.setText(String.valueOf(personalizado.getSesionesSemana()));
+        }
     }
 
     @FXML
@@ -108,7 +136,11 @@ public class FormularioController {
     private void guardar() {
         try {
             Inscripcion inscripcion = crearInscripcion();
-            inscripcionRepository.registrar(inscripcion);
+            if (inscripcionEditada == null) {
+                inscripcionRepository.registrar(inscripcion);
+            } else {
+                inscripcionRepository.actualizar(inscripcion);
+            }
             Main.mostrarPrincipal();
         } catch (ValidacionException e) {
             mostrarError(e.getMessage());
@@ -176,6 +208,15 @@ public class FormularioController {
             txtCodigo.setPromptText(ClaseGrupal.PREFIJO + "-0001");
         } else if (esPersonalizado) {
             txtCodigo.setPromptText(Personalizado.PREFIJO + "-0001");
+        }
+    }
+
+    private void seleccionarSocio(Socio socio) {
+        for (Socio opcion : cmbSocio.getItems()) {
+            if (opcion.getIdSocio() == socio.getIdSocio()) {
+                cmbSocio.setValue(opcion);
+                return;
+            }
         }
     }
 

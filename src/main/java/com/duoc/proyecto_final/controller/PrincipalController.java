@@ -24,6 +24,8 @@ public class PrincipalController {
     @FXML
     private Button btnNueva;
     @FXML
+    private Button btnEditar;
+    @FXML
     private TableView<Inscripcion> tablaInscripciones;
     @FXML
     private TableColumn<Inscripcion, String> colCodigo;
@@ -68,6 +70,20 @@ public class PrincipalController {
     private void nuevaInscripcion() {
         try {
             Main.mostrarFormulario();
+        } catch (IOException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario.");
+        }
+    }
+
+    @FXML
+    private void editarInscripcion() {
+        Inscripcion seleccionada = tablaInscripciones.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona en la tabla la inscripción que quieres editar.");
+            return;
+        }
+        try {
+            Main.mostrarFormulario(seleccionada);
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario.");
         }

@@ -54,6 +54,7 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="10.0"/>
             </padding>
             <Button fx:id="btnNueva" onAction="#nuevaInscripcion" text="Nueva inscripción"/>
+            <Button fx:id="btnEditar" onAction="#editarInscripcion" text="Editar"/>
         </HBox>
     </bottom>
 </BorderPane>
