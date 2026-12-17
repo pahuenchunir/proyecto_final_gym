@@ -10,6 +10,7 @@ import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -25,6 +26,8 @@ public class PrincipalController {
     private Button btnNueva;
     @FXML
     private Button btnEditar;
+    @FXML
+    private Button btnEliminar;
     @FXML
     private TableView<Inscripcion> tablaInscripciones;
     @FXML
@@ -86,6 +89,30 @@ public class PrincipalController {
             Main.mostrarFormulario(seleccionada);
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo abrir el formulario.");
+        }
+    }
+
+    @FXML
+    private void eliminarInscripcion() {
+        Inscripcion seleccionada = tablaInscripciones.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Sin selección", "Selecciona en la tabla la inscripción que quieres eliminar.");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Eliminar la inscripción " + seleccionada.getCodigo() + "?");
+        confirmacion.setContentText("Socio: " + seleccionada.getNombreSocio() + "\nTipo: " + seleccionada.getTipo()
+                + "\nEsta acción no se puede deshacer.");
+        confirmacion.showAndWait();
+        if (confirmacion.getResult() != ButtonType.OK) {
+            return;
+        }
+        try {
+            inscripcionRepository.eliminar(seleccionada);
+            datos.remove(seleccionada);
+        } catch (DataAccessException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", e.getMessage());
         }
     }
 

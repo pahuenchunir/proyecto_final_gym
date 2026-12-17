@@ -55,6 +55,7 @@
             </padding>
             <Button fx:id="btnNueva" onAction="#nuevaInscripcion" text="Nueva inscripción"/>
             <Button fx:id="btnEditar" onAction="#editarInscripcion" text="Editar"/>
+            <Button fx:id="btnEliminar" onAction="#eliminarInscripcion" text="Eliminar"/>
         </HBox>
     </bottom>
 </BorderPane>
