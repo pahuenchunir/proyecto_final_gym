@@ -1,0 +1,70 @@
+.fondo {
+    -fx-background-color: #f2f2f2;
+}
+
+.encabezado {
+    -fx-background-color: #1e2329;
+    -fx-border-color: #f26b1d;
+    -fx-border-width: 0 0 4 0;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f26b1d;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #d9d9d9;
+}
+
+.panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0d0d0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.titulo-seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e2329;
+}
+
+.etiqueta-tipo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #f26b1d;
+}
+
+.tabla {
+    -fx-border-color: #1e2329;
+    -fx-border-width: 1;
+}
+
+.boton-principal {
+    -fx-background-color: #f26b1d;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-padding: 8 16 8 16;
+}
+
+.boton-secundario {
+    -fx-background-color: #4a525a;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 4;
+    -fx-padding: 8 16 8 16;
+}
+
+.boton-peligro {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 4;
+    -fx-padding: 8 16 8 16;
+}
+
+.error {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
