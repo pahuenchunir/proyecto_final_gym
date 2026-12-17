@@ -1,8 +1,8 @@
 # Gimnasio - Inscripciones
 
-Aplicación de escritorio en **JavaFX + MySQL** para registrar las inscripciones de los socios de un gimnasio, conocer su estado y calcular la mensualidad de cada plan.
+Aplicación de escritorio en **JavaFX + MySQL** para registrar las inscripciones de los clientes de un gimnasio, conocer su estado y calcular la mensualidad de cada plan.
 
-Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientada a Objetos** (Duoc UC), con la variante **R2** (límite de inscripciones por socio) e **I1** (tema acorde al contexto). La ficha completa del caso está en [`docs/ficha_propuesta.md`](docs/ficha_propuesta.md).
+Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientada a Objetos** (Duoc UC), con la variante **R2** (límite de inscripciones por cliente) e **I1** (tema acorde al contexto). La ficha completa del caso está en [`docs/ficha_propuesta.md`](docs/ficha_propuesta.md).
 
 ## Tecnologías
 
@@ -31,15 +31,15 @@ Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientad
 
 | Requisito | Cómo se cumple |
 |---|---|
-| RF1 Registrar | Formulario en una vista secundaria; el socio se elige de la lista o se registra ahí mismo |
-| RF2 Tabla | Código, tipo, socio, detalle, meses, estado, mensualidad y horas con entrenador |
-| RF3 Búsqueda | En tiempo real por código, RUT o nombre del socio (`FilteredList`) |
+| RF1 Registrar | Formulario en una vista secundaria; el cliente se elige de la lista o se registra ahí mismo |
+| RF2 Tabla | Código, tipo, cliente, detalle, meses, estado, mensualidad y horas con entrenador |
+| RF3 Búsqueda | En tiempo real por código, RUT o nombre del cliente (`FilteredList`) |
 | RF4 Editar | El formulario se abre con los datos cargados; el código y el tipo no se pueden editar |
 | RF5 Eliminar | Pide confirmación antes de borrar |
 | RF6 Campos por tipo | Al elegir el tipo, solo se habilitan sus datos propios |
 | RF7 Estilos | `estilos.css` en ambas vistas |
 | RF8 Persistencia | Todo se guarda en MySQL (sin archivos) |
-| R2 | Máximo 3 inscripciones por socio, validado en `InscripcionRepository` |
+| R2 | Máximo 3 inscripciones por cliente, validado en `InscripcionRepository` |
 | I1 | Tema oscuro con acento naranjo, propio de un gimnasio |
 
 ## Arquitectura
@@ -50,10 +50,10 @@ Vista (FXML) -> Controller -> Repository -> DAO (interfaz) -> DAO MySQL -> Datab
 
 | Paquete | Contenido |
 |---|---|
-| `model` | `Inscripcion` (abstracta), `Musculacion`, `ClaseGrupal`, `Personalizado`, interfaz `ConEntrenador` y `Socio` |
-| `dao` | Interfaces `InscripcionDao` y `SocioDao` y sus implementaciones MySQL con `PreparedStatement` |
+| `model` | `Inscripcion` (abstracta), `Musculacion`, `ClaseGrupal`, `Personalizado`, interfaz `ConEntrenador` y `Cliente` |
+| `dao` | Interfaces `InscripcionDao` y `ClienteDao` y sus implementaciones MySQL con `PreparedStatement` |
 | `database` | `DatabaseConnection`: único lugar con los parámetros de conexión |
-| `repository` | `InscripcionRepository` y `SocioRepository`: reglas del negocio (R2, código y RUT únicos) |
+| `repository` | `InscripcionRepository` y `ClienteRepository`: reglas del negocio (R2, código y RUT únicos) |
 | `controller` | `PrincipalController` y `FormularioController` |
 | `validacion` | `Validador`: campos obligatorios, rangos, formatos y listas cerradas |
 | `exception` | `DataAccessException`, `ValidacionException` y `ReglaNegocioException` |

@@ -19,7 +19,7 @@
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
             </padding>
             <Label styleClass="titulo" text="Gimnasio - Inscripciones"/>
-            <Label styleClass="subtitulo" text="Registro de inscripciones de los socios y su mensualidad"/>
+            <Label styleClass="subtitulo" text="Registro de inscripciones de los clientes y su mensualidad"/>
         </VBox>
     </top>
     <center>
@@ -29,14 +29,14 @@
             </padding>
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <Label styleClass="titulo-seccion" text="Buscar:"/>
-                <TextField fx:id="txtBuscar" prefWidth="380.0" promptText="Código de inscripción, RUT o nombre del socio"/>
+                <TextField fx:id="txtBuscar" prefWidth="380.0" promptText="Código de inscripción, RUT o nombre del cliente"/>
             </HBox>
             <TableView fx:id="tablaInscripciones" styleClass="tabla" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colCodigo" prefWidth="80.0" text="Código"/>
                     <TableColumn fx:id="colTipo" prefWidth="100.0" text="Tipo"/>
-                    <TableColumn fx:id="colRutSocio" prefWidth="95.0" text="RUT socio"/>
-                    <TableColumn fx:id="colNombreSocio" prefWidth="150.0" text="Socio"/>
+                    <TableColumn fx:id="colRutCliente" prefWidth="95.0" text="RUT cliente"/>
+                    <TableColumn fx:id="colNombreCliente" prefWidth="150.0" text="Cliente"/>
                     <TableColumn fx:id="colDetalle" prefWidth="230.0" text="Detalle del plan"/>
                     <TableColumn fx:id="colMeses" prefWidth="55.0" text="Meses"/>
                     <TableColumn fx:id="colEstado" prefWidth="85.0" text="Estado"/>

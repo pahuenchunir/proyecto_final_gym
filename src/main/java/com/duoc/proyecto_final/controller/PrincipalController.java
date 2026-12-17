@@ -35,9 +35,9 @@ public class PrincipalController {
     @FXML
     private TableColumn<Inscripcion, String> colTipo;
     @FXML
-    private TableColumn<Inscripcion, String> colRutSocio;
+    private TableColumn<Inscripcion, String> colRutCliente;
     @FXML
-    private TableColumn<Inscripcion, String> colNombreSocio;
+    private TableColumn<Inscripcion, String> colNombreCliente;
     @FXML
     private TableColumn<Inscripcion, String> colDetalle;
     @FXML
@@ -57,8 +57,8 @@ public class PrincipalController {
     private void initialize() {
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
-        colRutSocio.setCellValueFactory(new PropertyValueFactory<>("rutSocio"));
-        colNombreSocio.setCellValueFactory(new PropertyValueFactory<>("nombreSocio"));
+        colRutCliente.setCellValueFactory(new PropertyValueFactory<>("rutCliente"));
+        colNombreCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
         colDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
         colMeses.setCellValueFactory(new PropertyValueFactory<>("meses"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
@@ -102,7 +102,7 @@ public class PrincipalController {
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar eliminación");
         confirmacion.setHeaderText("¿Eliminar la inscripción " + seleccionada.getCodigo() + "?");
-        confirmacion.setContentText("Socio: " + seleccionada.getNombreSocio() + "\nTipo: " + seleccionada.getTipo()
+        confirmacion.setContentText("Cliente: " + seleccionada.getNombreCliente() + "\nTipo: " + seleccionada.getTipo()
                 + "\nEsta acción no se puede deshacer.");
         confirmacion.showAndWait();
         if (confirmacion.getResult() != ButtonType.OK) {
@@ -134,8 +134,8 @@ public class PrincipalController {
             return true;
         }
         return inscripcion.getCodigo().toLowerCase().contains(texto)
-                || inscripcion.getRutSocio().toLowerCase().contains(texto)
-                || inscripcion.getNombreSocio().toLowerCase().contains(texto);
+                || inscripcion.getRutCliente().toLowerCase().contains(texto)
+                || inscripcion.getNombreCliente().toLowerCase().contains(texto);
     }
 
     private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {

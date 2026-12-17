@@ -2,10 +2,10 @@ package com.duoc.proyecto_final;
 
 import com.duoc.proyecto_final.controller.FormularioController;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
-import com.duoc.proyecto_final.dao.SocioDaoMySql;
+import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.model.Inscripcion;
 import com.duoc.proyecto_final.repository.InscripcionRepository;
-import com.duoc.proyecto_final.repository.SocioRepository;
+import com.duoc.proyecto_final.repository.ClienteRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -17,12 +17,12 @@ public class Main extends Application {
 
     private static Stage stage;
     private static InscripcionRepository inscripcionRepository;
-    private static SocioRepository socioRepository;
+    private static ClienteRepository clienteRepository;
 
     @Override
     public void init() {
         inscripcionRepository = new InscripcionRepository(new InscripcionDaoMySql());
-        socioRepository = new SocioRepository(new SocioDaoMySql());
+        clienteRepository = new ClienteRepository(new ClienteDaoMySql());
     }
 
     @Override
@@ -59,8 +59,8 @@ public class Main extends Application {
         return inscripcionRepository;
     }
 
-    public static SocioRepository getSocioRepository() {
-        return socioRepository;
+    public static ClienteRepository getClienteRepository() {
+        return clienteRepository;
     }
 
     public static void main(String[] args) {

@@ -7,20 +7,20 @@ public abstract class Inscripcion {
     public static final int MESES_MAXIMO = 12;
 
     private String codigo;
-    private Socio socio;
+    private Cliente cliente;
     private int meses;
     private String estado;
 
     public Inscripcion() {
     }
 
-    public Inscripcion(String codigo, Socio socio, int meses) {
-        this(codigo, socio, meses, ESTADOS[0]);
+    public Inscripcion(String codigo, Cliente cliente, int meses) {
+        this(codigo, cliente, meses, ESTADOS[0]);
     }
 
-    public Inscripcion(String codigo, Socio socio, int meses, String estado) {
+    public Inscripcion(String codigo, Cliente cliente, int meses, String estado) {
         this.codigo = codigo;
-        this.socio = socio;
+        this.cliente = cliente;
         this.meses = meses;
         this.estado = estado;
     }
@@ -43,12 +43,12 @@ public abstract class Inscripcion {
         return 0;
     }
 
-    public String getRutSocio() {
-        return socio.getRut();
+    public String getRutCliente() {
+        return cliente.getRut();
     }
 
-    public String getNombreSocio() {
-        return socio.getNombre();
+    public String getNombreCliente() {
+        return cliente.getNombre();
     }
 
     public String getCodigo() {
@@ -59,12 +59,12 @@ public abstract class Inscripcion {
         this.codigo = codigo;
     }
 
-    public Socio getSocio() {
-        return socio;
+    public Cliente getCliente() {
+        return cliente;
     }
 
-    public void setSocio(Socio socio) {
-        this.socio = socio;
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 
     public int getMeses() {
