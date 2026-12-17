@@ -11,14 +11,15 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.duoc.proyecto_final.controller.FormularioController">
+            fx:controller="com.duoc.proyecto_final.controller.FormularioController"
+            styleClass="fondo" stylesheets="@estilos.css">
     <top>
-        <VBox spacing="4.0">
+        <VBox spacing="4.0" styleClass="encabezado">
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
             </padding>
-            <Label fx:id="lblTitulo" text="Nueva inscripción"/>
-            <Label text="Completa los datos y presiona Guardar"/>
+            <Label fx:id="lblTitulo" styleClass="titulo" text="Nueva inscripción"/>
+            <Label styleClass="subtitulo" text="Completa los datos y presiona Guardar"/>
         </VBox>
     </top>
     <center>
@@ -26,11 +27,11 @@
             <padding>
                 <Insets bottom="10.0" left="20.0" right="20.0" top="15.0"/>
             </padding>
-            <VBox spacing="8.0">
+            <VBox spacing="8.0" styleClass="panel">
                 <padding>
                     <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
                 </padding>
-                <Label text="Socio"/>
+                <Label styleClass="titulo-seccion" text="Socio"/>
                 <GridPane hgap="10.0" vgap="8.0">
                     <Label text="Socio registrado:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="cmbSocio" prefWidth="300.0" promptText="Selecciona un socio" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
@@ -41,14 +42,14 @@
                     <TextField fx:id="txtTelefono" promptText="912345678" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
                     <Label text="Nombre completo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                     <TextField fx:id="txtNombreSocio" promptText="Nombre y apellidos" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
-                    <Button fx:id="btnRegistrarSocio" onAction="#registrarSocio" text="Registrar socio" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                    <Button fx:id="btnRegistrarSocio" onAction="#registrarSocio" styleClass="boton-secundario" text="Registrar socio" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
                 </GridPane>
             </VBox>
-            <VBox spacing="8.0">
+            <VBox spacing="8.0" styleClass="panel">
                 <padding>
                     <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
                 </padding>
-                <Label text="Inscripción"/>
+                <Label styleClass="titulo-seccion" text="Inscripción"/>
                 <GridPane hgap="10.0" vgap="8.0">
                     <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="cmbTipo" prefWidth="180.0" promptText="Selecciona el tipo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
@@ -60,30 +61,30 @@
                     <ComboBox fx:id="cmbEstado" prefWidth="180.0" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
                 </GridPane>
             </VBox>
-            <VBox spacing="8.0">
+            <VBox spacing="8.0" styleClass="panel">
                 <padding>
                     <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
                 </padding>
-                <Label text="Datos propios del tipo"/>
+                <Label styleClass="titulo-seccion" text="Datos propios del tipo"/>
                 <GridPane hgap="10.0" vgap="8.0">
-                    <Label text="Musculación" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label styleClass="etiqueta-tipo" text="Musculación" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <Label text="Horario:" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
                     <ComboBox fx:id="cmbHorario" prefWidth="150.0" promptText="Horario" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
                     <Label text="Días por semana:" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
                     <TextField fx:id="txtDias" prefWidth="80.0" promptText="2 a 7" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
-                    <Label text="Clase grupal" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label styleClass="etiqueta-tipo" text="Clase grupal" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                     <Label text="Disciplina:" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                     <ComboBox fx:id="cmbDisciplina" prefWidth="150.0" promptText="Disciplina" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
                     <Label text="Clases por semana:" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
                     <TextField fx:id="txtClases" prefWidth="80.0" promptText="1 a 5" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
-                    <Label text="Personalizado" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label styleClass="etiqueta-tipo" text="Personalizado" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                     <Label text="Nivel:" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
                     <ComboBox fx:id="cmbNivel" prefWidth="150.0" promptText="Nivel" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
                     <Label text="Sesiones por semana:" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
                     <TextField fx:id="txtSesiones" prefWidth="80.0" promptText="1 a 5" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
                 </GridPane>
             </VBox>
-            <Label fx:id="lblError" wrapText="true"/>
+            <Label fx:id="lblError" styleClass="error" wrapText="true"/>
         </VBox>
     </center>
     <bottom>
@@ -91,8 +92,8 @@
             <padding>
                 <Insets bottom="15.0" left="20.0" right="20.0" top="10.0"/>
             </padding>
-            <Button fx:id="btnCancelar" onAction="#cancelar" text="Cancelar"/>
-            <Button fx:id="btnGuardar" onAction="#guardar" text="Guardar"/>
+            <Button fx:id="btnCancelar" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar"/>
+            <Button fx:id="btnGuardar" onAction="#guardar" styleClass="boton-principal" text="Guardar"/>
         </HBox>
     </bottom>
 </BorderPane>
