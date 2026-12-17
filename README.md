@@ -32,7 +32,7 @@ Proyecto de la Evaluación Final Transversal de **DSY1102 Programación Orientad
 La ventana tiene una barra fija con dos secciones:
 
 - **Inscripciones:** tabla con búsqueda y botones Agregar, Editar y Eliminar.
-- **Clientes:** tabla con búsqueda por RUT o nombre y botones Crear inscripción (abre el formulario de inscripción con el cliente seleccionado), Agregar, Editar (el RUT no se modifica) y Eliminar. No se puede eliminar un cliente que tenga inscripciones.
+- **Clientes:** tabla con RUT, nombre, teléfono y cantidad de inscripciones de cada cliente, búsqueda por RUT o nombre y botones Crear inscripción (abre el formulario de inscripción con el cliente seleccionado), Agregar, Editar (el RUT no se modifica) y Eliminar. No se puede eliminar un cliente que tenga inscripciones.
 
 Un formulario de cliente siempre vuelve a Clientes y uno de inscripción siempre vuelve a Inscripciones, sin importar desde dónde se abrió.
 
