@@ -13,10 +13,17 @@ import java.util.List;
 
 public class ClienteDaoMySql implements ClienteDao {
 
+    private static final String SELECT_CLIENTE =
+            "SELECT c.id_cliente, c.rut, c.nombre, c.telefono, COUNT(i.codigo) AS cantidad_inscripciones "
+                    + "FROM cliente c "
+                    + "LEFT JOIN inscripcion i ON c.id_cliente = i.id_cliente ";
+
+    private static final String AGRUPAR_CLIENTE = " GROUP BY c.id_cliente, c.rut, c.nombre, c.telefono";
+
     @Override
     public List<Cliente> listarTodos() {
         List<Cliente> clientes = new ArrayList<>();
-        String sql = "SELECT id_cliente, rut, nombre, telefono FROM cliente ORDER BY nombre";
+        String sql = SELECT_CLIENTE + AGRUPAR_CLIENTE + " ORDER BY c.nombre";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -33,7 +40,7 @@ public class ClienteDaoMySql implements ClienteDao {
 
     @Override
     public Cliente buscarPorRut(String rut) {
-        String sql = "SELECT id_cliente, rut, nombre, telefono FROM cliente WHERE rut = ?";
+        String sql = SELECT_CLIENTE + "WHERE c.rut = ?" + AGRUPAR_CLIENTE;
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -102,11 +109,13 @@ public class ClienteDaoMySql implements ClienteDao {
     }
 
     private Cliente mapear(ResultSet rs) throws SQLException {
-        return new Cliente(
+        Cliente cliente = new Cliente(
                 rs.getInt("id_cliente"),
                 rs.getString("rut"),
                 rs.getString("nombre"),
                 rs.getString("telefono")
         );
+        cliente.setCantidadInscripciones(rs.getInt("cantidad_inscripciones"));
+        return cliente;
     }
 }

@@ -32,6 +32,8 @@ public class ClientesController {
     @FXML
     private TableColumn<Cliente, String> colTelefono;
     @FXML
+    private TableColumn<Cliente, Integer> colCantidadInscripciones;
+    @FXML
     private Button btnAgregar;
     @FXML
     private Button btnEditar;
@@ -49,6 +51,7 @@ public class ClientesController {
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+        colCantidadInscripciones.setCellValueFactory(new PropertyValueFactory<>("cantidadInscripciones"));
         tablaClientes.setItems(datosFiltrados);
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> aplicarFiltro());
         cargarClientes();

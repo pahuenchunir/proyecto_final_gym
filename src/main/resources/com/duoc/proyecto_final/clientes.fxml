@@ -25,6 +25,7 @@
             <TableColumn fx:id="colRut" prefWidth="150.0" text="RUT"/>
             <TableColumn fx:id="colNombre" prefWidth="350.0" text="Nombre completo"/>
             <TableColumn fx:id="colTelefono" prefWidth="150.0" text="Teléfono"/>
+            <TableColumn fx:id="colCantidadInscripciones" prefWidth="180.0" text="Cantidad de inscripciones"/>
         </columns>
         <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
