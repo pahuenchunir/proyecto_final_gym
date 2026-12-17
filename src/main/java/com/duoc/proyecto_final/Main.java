@@ -1,22 +1,23 @@
 package com.duoc.proyecto_final;
 
-import com.duoc.proyecto_final.controller.FormularioController;
+import com.duoc.proyecto_final.controller.FormularioInscripcionController;
+import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.dao.InscripcionDao;
 import com.duoc.proyecto_final.dao.InscripcionDaoMySql;
-import com.duoc.proyecto_final.dao.ClienteDaoMySql;
 import com.duoc.proyecto_final.model.Inscripcion;
-import com.duoc.proyecto_final.repository.InscripcionRepository;
 import com.duoc.proyecto_final.repository.ClienteRepository;
+import com.duoc.proyecto_final.repository.InscripcionRepository;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class Main extends Application {
 
-    private static Stage stage;
+    private static BorderPane contenedor;
     private static InscripcionRepository inscripcionRepository;
     private static ClienteRepository clienteRepository;
 
@@ -29,32 +30,32 @@ public class Main extends Application {
 
     @Override
     public void start(Stage ventanaPrincipal) throws IOException {
-        stage = ventanaPrincipal;
-        mostrarPrincipal();
-        stage.show();
-    }
-
-    public static void mostrarPrincipal() throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource("principal.fxml"));
-        Scene escena = new Scene(loader.load(), 1100, 620);
-        stage.setTitle("Gimnasio - Inscripciones");
-        stage.setScene(escena);
+        contenedor = loader.load();
+        ventanaPrincipal.setTitle("Gimnasio - Clientes e inscripciones");
+        ventanaPrincipal.setScene(new Scene(contenedor, 1100, 760));
+        mostrarInscripciones();
+        ventanaPrincipal.show();
     }
 
-    public static void mostrarFormulario() throws IOException {
-        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario.fxml"));
-        Scene escena = new Scene(loader.load(), 820, 680);
-        stage.setTitle("Gimnasio - Nueva inscripción");
-        stage.setScene(escena);
+    public static void mostrarInscripciones() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("inscripciones.fxml"));
+        contenedor.setCenter(loader.load());
     }
 
-    public static void mostrarFormulario(Inscripcion inscripcion) throws IOException {
-        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario.fxml"));
-        Scene escena = new Scene(loader.load(), 820, 680);
-        FormularioController controller = loader.getController();
+    public static void mostrarFormularioInscripcion() throws IOException {
+        cargarFormularioInscripcion();
+    }
+
+    public static void mostrarFormularioInscripcion(Inscripcion inscripcion) throws IOException {
+        FormularioInscripcionController controller = cargarFormularioInscripcion();
         controller.setInscripcion(inscripcion);
-        stage.setTitle("Gimnasio - Editar inscripción " + inscripcion.getCodigo());
-        stage.setScene(escena);
+    }
+
+    private static FormularioInscripcionController cargarFormularioInscripcion() throws IOException {
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("formulario_inscripcion.fxml"));
+        contenedor.setCenter(loader.load());
+        return loader.getController();
     }
 
     public static InscripcionRepository getInscripcionRepository() {

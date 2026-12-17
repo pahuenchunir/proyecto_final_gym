@@ -21,7 +21,7 @@ import javafx.scene.control.TextField;
 
 import java.io.IOException;
 
-public class FormularioController {
+public class FormularioInscripcionController {
 
     private static final String[] TIPOS = {Musculacion.TIPO, ClaseGrupal.TIPO, Personalizado.TIPO};
 
@@ -141,7 +141,7 @@ public class FormularioController {
             } else {
                 inscripcionRepository.actualizar(inscripcion);
             }
-            Main.mostrarPrincipal();
+            Main.mostrarInscripciones();
         } catch (ValidacionException e) {
             mostrarError(e.getMessage());
         } catch (ReglaNegocioException e) {
@@ -156,7 +156,7 @@ public class FormularioController {
     @FXML
     private void cancelar() {
         try {
-            Main.mostrarPrincipal();
+            Main.mostrarInscripciones();
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo volver a la vista principal.");
         }

@@ -11,21 +11,21 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.duoc.proyecto_final.controller.FormularioController"
+            fx:controller="com.duoc.proyecto_final.controller.FormularioInscripcionController"
             styleClass="fondo" stylesheets="@estilos.css">
     <top>
-        <VBox spacing="4.0" styleClass="encabezado">
+        <VBox spacing="4.0">
             <padding>
-                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0"/>
+                <Insets left="20.0" right="20.0" top="15.0"/>
             </padding>
-            <Label fx:id="lblTitulo" styleClass="titulo" text="Nueva inscripción"/>
-            <Label styleClass="subtitulo" text="Completa los datos y presiona Guardar"/>
+            <Label fx:id="lblTitulo" styleClass="titulo-vista" text="Nueva inscripción"/>
+            <Label text="Completa los datos y presiona Guardar"/>
         </VBox>
     </top>
     <center>
-        <VBox spacing="12.0">
+        <VBox spacing="10.0">
             <padding>
-                <Insets bottom="10.0" left="20.0" right="20.0" top="15.0"/>
+                <Insets bottom="5.0" left="20.0" right="20.0" top="10.0"/>
             </padding>
             <VBox spacing="8.0" styleClass="panel">
                 <padding>
